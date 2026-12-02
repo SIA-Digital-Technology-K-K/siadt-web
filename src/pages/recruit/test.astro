@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
+import EmailProtect from '../../components/EmailProtect.astro';
 
 const services = [
   {
@@ -35,7 +36,7 @@ const scores = [
 
 <Base
   title="AI運営スタッフ選考課題 – SIA Digital Technology"
-  description="ＳＩＡデジタルテクノロジー株式会社 AI運営スタッフ選考課題のご案内。提出先は hr@siadt.jp です。"
+  description="ＳＩＡデジタルテクノロジー株式会社 AI運営スタッフ選考課題のご案内。"
   robots="noindex, nofollow"
 >
   <PageHero title="AI運営スタッフ選考課題" />
@@ -193,7 +194,7 @@ const scores = [
 
       <h3>提出先</h3>
       <p>
-        <a href="mailto:hr@siadt.jp">hr@siadt.jp</a>
+        <EmailProtect user="hr" />
       </p>
 
       <h3>メール件名</h3>

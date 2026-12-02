@@ -1,0 +1,42 @@
+---
+/**
+ * メールアドレスのスクレイピング対策表示。
+ * 画面上は `user#domain` とし、クリック時のみ JS で mailto を組み立てる。
+ */
+interface Props {
+  user?: string;
+  domain?: string;
+  class?: string;
+  label?: string;
+}
+
+const user = Astro.props.user ?? 'service';
+const domain = Astro.props.domain ?? 'siadt.jp';
+const className = Astro.props.class ?? '';
+const label = Astro.props.label;
+const display = `${user}#${domain}`;
+---
+
+{
+  label ? (
+    <a
+      href="#contact-email"
+      class:list={['js-email-protect', className]}
+      data-email-user={user}
+      data-email-domain={domain}
+      aria-label={`${user} アット ${domain}`}
+    >
+      {label}
+    </a>
+  ) : (
+    <a
+      href="#contact-email"
+      class:list={['js-email-protect', className]}
+      data-email-user={user}
+      data-email-domain={domain}
+      aria-label={`${user} アット ${domain}`}
+    >
+      {display}
+    </a>
+  )
+}
