@@ -63,3 +63,11 @@ npm run images     # _mirror/media の画像を WebP 変換して public/images 
    （Forms の「Enable form detection」を ON にすること）
 3. Netlify Forms の通知先メールアドレス設定（3 フォーム分）
 4. 検収後の DNS 切替と旧レンタルサーバー解約（解約前に WP 完全バックアップ取得）
+
+## 営業メールの配信停止（Netlify Functions + Netlify Blobs）
+
+営業メール送信ツール（`sia-Marketing` repo）が送るメールの「配信停止」リンクを受け付ける。
+
+- `netlify/functions/unsubscribe.mjs` — `/unsubscribe?e=...&t=...`。署名を検証し、配信停止アドレスを Blobs（store: `unsubscribes`）に記録。RFC 8058 ワンクリック配信停止にも対応
+- `netlify/functions/unsubscribe-list.mjs` — `/api/unsubscribe-list`。送信ツールが停止リストを取得（`Authorization: Bearer <UNSUB_SECRET>`）
+- 必要な環境変数: `UNSUB_SECRET`（Netlify → Site configuration → Environment variables）。送信ツール側の `DEM_UNSUB_SECRET` と同じ値にする
