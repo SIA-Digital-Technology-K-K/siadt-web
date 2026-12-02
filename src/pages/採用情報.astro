@@ -1,9 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
+import EmailProtect from '../components/EmailProtect.astro';
 ---
 
-<Base title="採用情報｜AIエンジニア・法人営業・SNS運営 – SIA Digital Technology" description="SIAデジタルテクノロジーの採用情報。AIシステム保守・開発エンジニア、法人向けIT営業、SNS運営を募集。勤務地不問・リモート併用。応募は service@siadt.jp。">
+<Base title="採用情報｜AIエンジニア・法人営業・SNS運営 – SIA Digital Technology" description="SIAデジタルテクノロジーの採用情報。AIシステム保守・開発エンジニア、法人向けIT営業、SNS運営を募集。勤務地不問・リモート併用。">
   <PageHero title="採用情報" />
   <main class="mx-auto max-w-4xl px-4 py-14">
     <div class="prose-body">
@@ -97,11 +98,7 @@ import PageHero from '../components/PageHero.astro';
       <p>単なる投稿作業ではなく、ブランド価値向上と実際の流入増加に貢献できる方を求めています。過去の実績や数値成果があれば、ぜひ具体的にご共有ください。ご応募お待ちしております。</p>
 
       <div class="my-12 flex justify-center">
-        <a
-          href="mailto:service@siadt.jp"
-          class="btn btn-solid !no-underline"
-          ><strong>履歴書を提出する</strong></a
-        >
+        <EmailProtect class="btn btn-solid !no-underline" label="履歴書を提出する" />
       </div>
     </div>
   </main>
