@@ -421,9 +421,12 @@ export function productSchema(opts: {
   const { product, faqs = [] } = opts;
   const org = { '@id': `${siteUrl}/#organization` };
   const isSoftware = 'applicationCategory' in product && Boolean(product.applicationCategory);
+  // 価格・レビューを持たない非SaaS製品（AIエッジ計算製品等）は Product にすると
+  // GSC「製品摘要」で offers/review/aggregateRating 必須エラーになるため Service で表現する。
   const nodes: Record<string, unknown>[] = [
     {
-      '@type': isSoftware ? 'SoftwareApplication' : 'Product',
+      '@type': isSoftware ? 'SoftwareApplication' : 'Service',
+      ...(isSoftware ? {} : { serviceType: 'AIエッジコンピューティング製品の提供・導入支援', areaServed: { '@type': 'Country', name: 'Japan' } }),
       '@id': product.id,
       name: product.name,
       description: product.description,
