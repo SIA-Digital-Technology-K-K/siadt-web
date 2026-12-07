@@ -10,7 +10,7 @@ const storeJsonLd = products.map((p) => ({
   '@type': 'Product',
   '@id': `${siteUrl}/オンラインストア/#${p.id}`,
   name: p.name,
-  description: `${p.name}。${p.features.join('、')}。${p.warranty}`,
+  description: `SIAデジタルテクノロジーが販売するAI搭載のペット用自動給餌器「${p.name}」。特長：${p.features.join('、')}。${p.warranty}付き。大阪から発送し、Stripeで安全にお支払いいただけます。`,
   image: `${siteUrl}${p.image}`,
   sku: p.id,
   brand: {
