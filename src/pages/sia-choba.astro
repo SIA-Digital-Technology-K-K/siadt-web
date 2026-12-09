@@ -6,18 +6,29 @@ import { productSchema, products, siteUrl } from '../data/site';
 
 const productUrl = 'https://choba.siadt.jp/';
 const product = products.find((p) => p.name === 'SIA帳場')!;
+const note1 =
+  '※1 自動仕訳の採用率：AIが作成した仕訳のうち、ユーザーが修正せずに確定した件数の割合（当社調べ）。対象期間：2026年8月〜11月／対象件数：890件';
+
 const faqs = [
   {
     q: 'SIA帳場はどの会社の製品ですか？',
     a: 'SIA帳場は、SIAデジタルテクノロジー株式会社（SIA Digital Technology Co., Ltd.）が提供する中小企業向けAI経理プラットフォームです。製品サイトは https://choba.siadt.jp/ です。',
   },
   {
-    q: '既存の会計ソフトをやめないと使えませんか？',
-    a: '会計ソフトの乗り換えは必須ではありません。弥生会計、freee、マネーフォワード クラウド会計、勘定奉行などへの連携とCSV出力を目指しています。',
+    q: '無料体験の期間は？',
+    a: 'ご登録から1ヶ月間、無料でお試しいただけます。クレジットカードの登録は不要で、無料期間が終わっても自動で課金されることはありません。継続してご利用いただく場合のみ、お申し込みください。',
+  },
+  {
+    q: '「採用率90%以上」とは何ですか？',
+    a: 'AIが作成した仕訳のうち、ユーザーが修正せずにそのまま確定した件数の割合です。※1',
+  },
+  {
+    q: '今の会計ソフトから乗り換える必要はありますか？',
+    a: 'ありません。SIA帳場で作成した仕訳をCSVで出力し、お使いの会計ソフトに取り込めます。弥生会計、freee、マネーフォワード クラウド会計、勘定奉行などへの連携とCSV出力を目指しています。',
   },
   {
     q: '税理士の代わりになりますか？',
-    a: 'なりません。仕訳・帳簿の下書きと財務・税務の質問回答を支援します。最終的な税務判断は利用者または専門家が行ってください。',
+    a: 'なりません。SIA帳場は記帳作業を減らすためのツールです。税務判断や申告は、税理士にご相談ください。顧問税理士の方と一緒にお使いいただくこともできます。',
   },
   {
     q: '補助金を使って導入できますか？',
@@ -69,24 +80,27 @@ const jsonLd = [
 ---
 
 <Base
-  title="SIA帳場｜AI経理・IT導入支援事業者採択｜SIAデジタルテクノロジー"
-  description="SIA帳場は領収書・請求書から仕訳と帳簿を自動生成する中小企業向けAI経理。提供元SIAデジタルテクノロジーは中小企業デジタル化・AI導入支援事業費補助金のIT導入支援事業者として採択済み（2026年10月19日）。"
-  keywords="SIA帳場,AI経理,自動記帳,AI仕訳,領収書OCR,会計ソフト連携,財務税務アシスタント,中小企業経理,IT導入支援事業者,ITP07-0006526,ITツールNo,DL07-0046762,CHOBA-BASIC-01,中小企業デジタル化AI導入支援事業費補助金,補助金,採択通知"
+  title="SIA帳場｜AIが経理担当者になる。中小企業のためのAI経理"
+  description="領収書・請求書・銀行明細を置くだけで、AIが仕訳の下書きから帳簿作成、入出金の照合まで担当。今の会計ソフトはそのまま。IT導入補助金の対象ツール。1ヶ月無料でお試しいただけます。"
+  keywords="SIA帳場,AI経理,経理AI,自動仕訳,AI仕訳,記帳代行 代替,領収書OCR,会計ソフト連携,入出金照合,中小企業経理,IT導入支援事業者,ITP07-0006526,ITツールNo,DL07-0046762,CHOBA-BASIC-01,中小企業デジタル化AI導入支援事業費補助金,補助金,採択通知,1ヶ月無料"
   ogImage="/images/sia-choba-hero.png"
   jsonLd={jsonLd}
 >
-  <PageHero title="SIA帳場" />
+  <PageHero title="AIが、経理担当者になる。" />
 
   <main class="mx-auto max-w-4xl px-4 py-14">
     <div class="prose-body">
-      <h2 class="!mt-0">AIが、経理担当者になる。</h2>
+      <!-- 1. ファーストビュー（H1 は PageHero） -->
+      <p class="!mb-2 !mt-0 text-sm font-semibold tracking-wide !text-gray-500">中小企業のためのAI経理</p>
       <p>
-        領収書・請求書・銀行明細をアップロードするだけ。
-        AIが仕訳を作成し、帳簿を自動生成。
-        財務・税務の質問にも回答し、主要な日本会計ソフトとスムーズに連携します。
-        提供元は中小企業デジタル化・AI導入支援事業費補助金の
-        <a href="#it-support-provider">IT導入支援事業者として採択</a>されています。
+        領収書・請求書・銀行明細を置くだけ。<br />
+        仕訳の下書きから帳簿作成、入出金の照合まで、AIが担当します。<br />
+        あなたの仕事は「確認」だけです。
       </p>
+      <p class="!my-4 inline-flex rounded-lg bg-surface px-4 py-2 text-sm font-semibold !text-gray-900">
+        自動仕訳の採用率 90%以上※1
+      </p>
+      <p class="!mt-1 text-xs !text-gray-500">{note1}</p>
 
       <div class="my-8 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
         <a
@@ -95,7 +109,7 @@ const jsonLd = [
           rel="noopener"
           class="btn btn-solid !no-underline"
         >
-          無料で試す
+          1ヶ月無料で試す
         </a>
         <a
           href={productUrl}
@@ -106,76 +120,100 @@ const jsonLd = [
           デモを見る
         </a>
       </div>
+      <p class="!mt-0 text-center text-sm !text-gray-500">
+        1ヶ月無料・クレジットカード登録不要・自動課金なし
+      </p>
 
       <figure class="!my-8 text-center">
         <img
           src="/images/sia-choba-hero.png"
-          alt="SIA帳場 — AIが、経理担当者になる"
+          alt="SIA帳場 — AIが、経理担当者になる。中小企業のためのAI経理"
           class="mx-auto w-full max-w-4xl rounded-xl shadow-sm"
+          width="1024"
+          height="682"
+          loading="eager"
+          fetchpriority="high"
+        />
+      </figure>
+
+      <!-- 2. 課題提起 -->
+      <h2>経理の時間、ほとんどが「入力」に消えていませんか。</h2>
+      <p>
+        領収書を見て、科目を選び、金額を打ち込む。銀行明細と請求書を一件ずつ突き合わせる。
+        中小企業の経理の多くは、判断ではなく作業に時間を取られています。
+        SIA帳場は、その作業をAIに任せるための仕組みです。
+      </p>
+
+      <!-- 3. 比較 -->
+      <h2 id="compare">経理を、誰に任せますか。</h2>
+      <div class="table-scroll">
+        <table>
+          <caption class="sr-only">経理担当者・記帳代行・SIA帳場の比較</caption>
+          <thead>
+            <tr>
+              <th scope="col"></th>
+              <th scope="col">経理担当者を雇う</th>
+              <th scope="col">記帳代行に依頼する</th>
+              <th scope="col">SIA帳場</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">費用</th>
+              <td>人件費・採用コスト</td>
+              <td>件数に応じた委託料</td>
+              <td>月額3,980円（税込）〜</td>
+            </tr>
+            <tr>
+              <th scope="row">処理のタイミング</th>
+              <td>担当者の手が空き次第</td>
+              <td>月ごとにまとめて</td>
+              <td>アップロード後すぐ</td>
+            </tr>
+            <tr>
+              <th scope="row">あなたの作業</th>
+              <td>指示・管理</td>
+              <td>書類の送付・問い合わせ対応</td>
+              <td>AIの下書きを確認するだけ</td>
+            </tr>
+            <tr>
+              <th scope="row">ノウハウ</th>
+              <td>担当者に属人化、退職で失われる</td>
+              <td>外部に依存</td>
+              <td>修正内容をAIが学習し、精度が上がり続ける</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        今お使いの会計ソフトは、そのまま使えます。SIA帳場は「入力」の部分だけを引き受けます。
+      </p>
+
+      <!-- 4. 使い方 -->
+      <h2 id="how">置いて、確認するだけ。</h2>
+      <ol>
+        <li><strong>アップロード</strong> — 領収書・請求書・銀行明細をまとめて置く。スマホ撮影にも対応。</li>
+        <li><strong>AIが下書き</strong> — 書類の種類を判定し、勘定科目・税区分を選んで仕訳を作成。重複もチェック。</li>
+        <li><strong>確認して出力</strong> — 内容を確認して確定。帳簿の作成、会計ソフト用のCSV出力まで完了。</li>
+      </ol>
+      <figure class="!my-10 text-center">
+        <img
+          src="/images/sia-choba-infographic.png"
+          alt="SIA帳場の利用ステップ — アップロードからAI下書き、確認して帳簿・CSV出力まで"
+          class="mx-auto w-full max-w-4xl rounded-xl border border-gray-200 shadow-sm"
           width="1024"
           height="682"
           loading="lazy"
         />
       </figure>
 
-      <p class="text-lg font-semibold !text-gray-900">
-        中小企業の経理を、もっとシンプルに。
-      </p>
-      <p>
-        SIA帳場は、AIによる自動記帳・財務税務アシスタント・会計ソフト連携をひとつにまとめた、中小企業向けAI経理プラットフォームです。
-      </p>
+      <!-- 5. 機能 -->
+      <h2 id="features">作業を減らすための機能だけ。</h2>
 
-      <h2>なぜSIA帳場を選ぶのか</h2>
-      <h3>AIが経理業務をまるごとサポート</h3>
+      <h3>AI自動仕訳</h3>
       <p>
-        日々の記帳から帳簿作成、財務・税務相談まで、AIが24時間サポート。
-        経理担当者の負担を大幅に軽減します。
+        書類から勘定科目・税区分を判定し、仕訳の下書きを作成。採用率は90%以上※1。
       </p>
-
-      <h2>主な機能</h2>
-
-      <h3>1. AI財務・税務アシスタント</h3>
-      <p>
-        日本の会計・税務に特化したAIが、経理・税務に関する疑問へ迅速に回答します。
-      </p>
-      <p><strong>対応例</strong></p>
-      <ul>
-        <li>この経費は計上できますか？</li>
-        <li>どの勘定科目になりますか？</li>
-        <li>インボイス制度について知りたい</li>
-        <li>消費税の考え方を教えて</li>
-        <li>法人税の概算を知りたい</li>
-        <li>減価償却の処理方法は？</li>
-      </ul>
-
-      <h3>2. AIが領収書・請求書を自動読取</h3>
-      <p>
-        画像・PDFをアップロードするだけ。
-        AIが内容を解析し、必要な情報を自動抽出します。
-      </p>
-      <p><strong>対応データ</strong></p>
-      <ul>
-        <li>領収書</li>
-        <li>請求書</li>
-        <li>レシート</li>
-        <li>銀行明細</li>
-        <li>PDF / JPG / PNG</li>
-      </ul>
-
-      <h3>3. AI自動記帳</h3>
-      <p>
-        アップロードされたデータからAIが仕訳を自動生成。
-        記帳業務を効率化し、入力作業を最小限にします。
-      </p>
-      <p><strong>自動処理</strong></p>
-      <ul>
-        <li>OCR読み取り</li>
-        <li>仕訳作成</li>
-        <li>勘定科目判定</li>
-        <li>税区分判定</li>
-        <li>重複チェック</li>
-        <li>帳簿生成</li>
-      </ul>
       <figure class="!my-10 text-center">
         <img
           src="/images/sia-choba-ui-journal.png"
@@ -190,66 +228,20 @@ const jsonLd = [
         </figcaption>
       </figure>
 
-      <h3>4. 会計ソフト連携</h3>
+      <h3>使うほど賢くなる自動照合</h3>
       <p>
-        現在利用している会計ソフトを変更する必要はありません。
-        生成した仕訳データをスムーズに取り込みできます。
+        入出金と請求書をAIが自動で突き合わせ。手で直した内容を学習し、次回から精度が上がります。
       </p>
-      <p><strong>対応予定</strong></p>
-      <ul>
-        <li>弥生会計</li>
-        <li>freee</li>
-        <li>マネーフォワード クラウド会計</li>
-        <li>勘定奉行</li>
-        <li>CSV出力</li>
-      </ul>
 
-      <h2>ご利用の流れ</h2>
-      <p>わずか4ステップで経理が完了</p>
-      <ol>
-        <li>領収書・請求書・銀行明細をアップロード</li>
-        <li>AIが内容を解析</li>
-        <li>AIが仕訳・帳簿を作成</li>
-        <li>会計ソフトへ連携・出力</li>
-      </ol>
-
-      <figure class="!my-10 text-center">
-        <img
-          src="/images/sia-choba-infographic.png"
-          alt="SIA帳場の利用ステップ — アップロードから帳簿生成・会計ソフト連携まで"
-          class="mx-auto w-full max-w-4xl rounded-xl border border-gray-200 shadow-sm"
-          width="1024"
-          height="682"
-          loading="lazy"
-        />
-      </figure>
-
-      <h2>AIが自動で生成する帳簿</h2>
+      <h3>帳簿の自動作成</h3>
       <p>
-        AIはアップロードされたデータをもとに、必要な会計帳簿を自動生成します。
+        仕訳帳・総勘定元帳・現金出納帳・売掛帳・買掛帳・試算表を自動で作成。
       </p>
-      <p><strong>出力例</strong></p>
-      <ul>
-        <li>仕訳帳</li>
-        <li>総勘定元帳</li>
-        <li>現金出納帳</li>
-        <li>売掛帳</li>
-        <li>買掛帳</li>
-        <li>試算表</li>
-      </ul>
 
-      <h2>経営数字を、ひと目で。</h2>
+      <h3>経営レポート</h3>
       <p>
-        毎日の経営状況をダッシュボードで確認できます。
+        売上・利益・費用・資金の推移をダッシュボードで確認。
       </p>
-      <ul>
-        <li>売上</li>
-        <li>利益</li>
-        <li>経費</li>
-        <li>資金残高</li>
-        <li>売掛金</li>
-        <li>買掛金</li>
-      </ul>
       <figure class="!my-10 text-center">
         <img
           src="/images/sia-choba-ui-report.png"
@@ -277,70 +269,107 @@ const jsonLd = [
         </figcaption>
       </figure>
 
-      <h2>AI財務アドバイザー</h2>
+      <h3>24時間 AI財務・税務相談</h3>
       <p>
-        帳簿を作るだけではありません。
-        AIが会社の数字を分析し、利益・資金繰り・税負担をわかりやすく可視化。
-        経営判断をサポートします。
+        勘定科目や消費税区分、インボイス制度の疑問にAIがいつでも回答。日本語・中文どちらでも。
       </p>
+      <p class="text-xs !text-gray-500">{note1}</p>
 
-      <h2>人ではなく、AIが24時間対応</h2>
+      <!-- 6. 会計ソフト連携 -->
+      <h2 id="integration">今の会計ソフトは、そのままで。</h2>
       <p>
-        経理担当者が休みでも、税理士との打ち合わせを待つ必要もありません。
-        必要なときに、いつでもAIへ相談できます。
+        SIA帳場は会計ソフトの置き換えではありません。
+        作成した仕訳はCSVで出力し、お使いの会計ソフトに取り込めます。
+        乗り換えの手間も、社内の混乱もありません。
       </p>
-
-      <h2>安心して利用できるセキュリティ</h2>
-      <p>
-        企業データを安全に管理するため、クラウド環境で適切なセキュリティ対策を実施しています。
-        アップロードされたデータは暗号化して保存されます。
-      </p>
-
-      <h2 id="it-support-provider">補助金対応：IT導入支援事業者として採択</h2>
-      <p>
-        ＳＩＡデジタルテクノロジー株式会社は、中小企業デジタル化・ＡＩ導入支援事業費補助金における
-        <strong>IT導入支援事業者</strong>として採択されました（採択通知日：2026年10月19日、登録番号：ITP07-0006526）。
-        SIA帳場をはじめとするAI・DX導入をご検討の中小企業様は、補助金制度の活用についてもご相談いただけます。
-      </p>
-      <p>
-        補助対象範囲や申請可否は、制度の要件および審査結果により異なります。詳細は
-        <a href="/inquiries/">お問い合わせ</a>ください。
-      </p>
+      <p><strong>対応予定</strong></p>
       <ul>
-        <li>制度名：中小企業デジタル化・ＡＩ導入支援事業費補助金</li>
-        <li>区分：IT導入支援事業者 採択</li>
-        <li>採択通知日：2026年10月19日</li>
-        <li>IT導入支援事業者 登録番号：ITP07-0006526</li>
-        <li>法人番号：3120001247658</li>
-        <li>関連製品：<a href="https://choba.siadt.jp/" target="_blank" rel="noopener">SIA帳場</a>（AI経理）／登録ツール名：SIA帳場スタンダード年付</li>
-        <li>ITツールNo.：DL07-0046762</li>
-        <li>ITツール管理コード：CHOBA-BASIC-01</li>
-        <li>ITツール カテゴリー：ソフトウェア（2026年度登録完了）</li>
-      </ul>
-      <object
-        data={itSupportNoticePdf}
-        type="application/pdf"
-        style="width:100%;height:640px"
-        aria-label="中小企業デジタル化・AI導入支援事業費補助金 IT導入支援事業者 採択通知書（PDF）"
-      >
-        <p>PDFを表示できない場合は、下のリンクからダウンロードしてください。</p>
-      </object>
-      <p class="mt-4">
-        <a href={itSupportNoticePdf}>IT導入支援事業者 採択通知書（PDF）</a>
-        <a href={itSupportNoticePdf} download class="btn-download ml-4 !no-underline">ダウンロード</a>
-      </p>
-
-      <h2>このようなお客様におすすめ</h2>
-      <ul>
-        <li>経理担当者がいない企業</li>
-        <li>少人数で経営している会社</li>
-        <li>記帳代行コストを削減したい企業</li>
-        <li>紙の領収書管理に時間がかかっている企業</li>
-        <li>会計ソフトへの入力を効率化したい企業</li>
-        <li>補助金を活用してAI経理・DXを進めたい中小企業</li>
+        <li>弥生会計</li>
+        <li>freee</li>
+        <li>マネーフォワード クラウド会計</li>
+        <li>勘定奉行</li>
+        <li>CSV出力</li>
       </ul>
 
-      <h2>よくある質問</h2>
+      <!-- 7. 実績・技術 -->
+      <h2 id="proof">実務で使われている技術です。</h2>
+      <div class="not-prose my-8 grid gap-4 sm:grid-cols-3">
+        <div class="rounded-xl border border-gray-200 bg-white px-5 py-6 text-center">
+          <p class="text-lg font-bold text-gray-900">自動仕訳の採用率<br />90%以上※1</p>
+        </div>
+        <div class="rounded-xl border border-gray-200 bg-white px-5 py-6 text-center">
+          <p class="text-lg font-bold text-gray-900">税理士事務所で<br />実運用中</p>
+        </div>
+        <div class="rounded-xl border border-gray-200 bg-white px-5 py-6 text-center">
+          <p class="text-lg font-bold text-gray-900">特許出願中</p>
+          <p class="mt-2 text-xs leading-relaxed text-gray-500">
+            会計処理支援システム、会計処理支援方法及びプログラム（特願2026-215614）
+          </p>
+        </div>
+      </div>
+      <p class="text-xs !text-gray-500">{note1}</p>
+
+      <!-- 8. 補助金（#subsidy + 既存 #it-support-provider 維持） -->
+      <section id="subsidy" aria-labelledby="it-support-provider">
+        <h2 id="it-support-provider">補助金を使って導入できます。</h2>
+        <p>
+          当社は「中小企業デジタル化・AI導入支援事業」のIT導入支援事業者として採択されています。
+          SIA帳場は対象ITツールとして登録済みです。
+          ※補助金の交付は事業の要件と審査結果によります。
+        </p>
+        <p>
+          ＳＩＡデジタルテクノロジー株式会社は、中小企業デジタル化・ＡＩ導入支援事業費補助金における
+          <strong>IT導入支援事業者</strong>として採択されました（採択通知日：2026年10月19日、登録番号：ITP07-0006526）。
+        </p>
+        <ul>
+          <li>制度名：中小企業デジタル化・ＡＩ導入支援事業費補助金</li>
+          <li>区分：IT導入支援事業者 採択</li>
+          <li>採択通知日：2026年10月19日</li>
+          <li>IT導入支援事業者 登録番号：ITP07-0006526</li>
+          <li>法人番号：3120001247658</li>
+          <li>関連製品：<a href="https://choba.siadt.jp/" target="_blank" rel="noopener">SIA帳場</a>（AI経理）／登録ツール名：SIA帳場スタンダード年付</li>
+          <li>ITツールNo.：DL07-0046762</li>
+          <li>ITツール管理コード：CHOBA-BASIC-01</li>
+          <li>ITツール カテゴリー：ソフトウェア（2026年度登録完了）</li>
+        </ul>
+        <object
+          data={itSupportNoticePdf}
+          type="application/pdf"
+          style="width:100%;height:640px"
+          aria-label="中小企業デジタル化・AI導入支援事業費補助金 IT導入支援事業者 採択通知書（PDF）"
+        >
+          <p>PDFを表示できない場合は、下のリンクからダウンロードしてください。</p>
+        </object>
+        <p class="mt-4">
+          <a href={itSupportNoticePdf}>IT導入支援事業者 採択通知書（PDF）</a>
+          <a href={itSupportNoticePdf} download class="btn-download ml-4 !no-underline">ダウンロード</a>
+        </p>
+        <div class="my-8 flex justify-center">
+          <a href="/inquiries/" class="btn btn-solid !no-underline">
+            補助金の活用を相談する
+          </a>
+        </div>
+      </section>
+
+      <!-- 9. 安心して使える理由（控えめ） -->
+      <h2 id="trust" class="!text-xl md:!text-[1.35rem]">基本的な安心は、すべて標準で。</h2>
+      <ul class="!text-sm !text-gray-600">
+        <li>インボイス制度・電子帳簿保存法に対応</li>
+        <li>アップロードしたデータは暗号化してクラウドに保存</li>
+        <li>IPA「SECURITY ACTION」二つ星を宣言</li>
+        <li>日本語・中文のUIに対応</li>
+      </ul>
+
+      <!-- 10. できること・できないこと -->
+      <h2 id="scope">AIの役割と、専門家の役割。</h2>
+      <p>
+        SIA帳場は、記帳作業を効率化するためのツールです。
+        作成される仕訳は下書きであり、税務判断や申告は行いません。
+        最終的な確認は、ご本人または顧問税理士が行ってください。
+      </p>
+
+      <!-- 11. FAQ -->
+      <h2 id="faq">よくある質問</h2>
       {
         faqs.map((f) => (
           <>
@@ -349,17 +378,13 @@ const jsonLd = [
           </>
         ))
       }
+      <p class="text-xs !text-gray-500">{note1}</p>
 
-      <h2>日本の中小企業に、AIという新しい経理担当者を。</h2>
-      <p>
-        SIA帳場は、AIを活用して経理業務を効率化し、中小企業が本来の事業に集中できる環境づくりを目指しています。
-      </p>
-
+      <!-- 12. 最終CTA -->
       <section class="mt-16 rounded-2xl bg-surface px-6 py-12 text-center md:px-10">
-        <h2 class="!mt-0 text-2xl font-bold text-gray-900 md:text-3xl">AIが、経理担当者になる。</h2>
+        <h2 class="!mt-0 text-2xl font-bold text-gray-900 md:text-3xl">入力作業は、今日で終わりにしませんか。</h2>
         <p class="mx-auto mt-4 max-w-xl text-gray-600">
-          領収書から帳簿作成、財務・税務サポートまで。
-          SIA帳場が、中小企業の経理をもっとシンプルに。
+          1ヶ月無料。クレジットカード登録不要、自動課金もありません。
         </p>
         <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <a
@@ -368,7 +393,7 @@ const jsonLd = [
             rel="noopener"
             class="btn btn-solid !no-underline"
           >
-            無料で試す
+            1ヶ月無料で試す
           </a>
           <a href="/inquiries/" class="btn btn-accent !text-ink !border-ink hover:!bg-ink hover:!text-white !no-underline">
             お問い合わせ
@@ -376,7 +401,7 @@ const jsonLd = [
         </div>
       </section>
 
-      <section class="product-entity" aria-label="製品の基本情報">
+      <section class="product-entity" aria-label="製品の基本情報" id="product">
         <p>
           SIA帳場は、<a href="/企業情報/">SIAデジタルテクノロジー株式会社</a>が提供する中小企業向けAI経理プラットフォームです。公式サイトは
           <a href={productUrl} target="_blank" rel="noopener">choba.siadt.jp</a>。
@@ -386,21 +411,21 @@ const jsonLd = [
           facts={[
             { term: '提供元', text: 'SIAデジタルテクノロジー株式会社', href: '/企業情報/' },
             { term: '公式サイト', text: 'https://choba.siadt.jp/', href: productUrl, external: true },
-            { term: 'できること', text: '領収書・請求書・銀行明細の読取、仕訳と帳簿の自動生成、財務・税務の質問回答' },
+            { term: 'できること', text: '領収書・請求書・銀行明細の読取、仕訳と帳簿の自動生成、入出金照合、財務・税務の質問回答' },
             { term: 'できないこと', text: '税理士業務の代行、税務申告の確定、仕訳結果の無確認利用' },
             { term: '対応データ', text: '領収書、請求書、レシート、銀行明細（PDF / JPG / PNG）' },
             { term: '連携予定', text: '弥生会計、freee、マネーフォワード クラウド会計、勘定奉行、CSV' },
             { term: '対象ユーザー', text: '経理担当が少ない中小企業' },
-            { term: '利用料金', text: '無料で試用可能' },
+            { term: '利用料金', text: '月額3,980円（税込）〜／1ヶ月無料で試用可能（クレジットカード登録不要）' },
             {
               term: '補助金',
               text: '中小企業デジタル化・AI導入支援事業費補助金のIT導入支援事業者として採択（2026年10月19日／事業者登録番号：ITP07-0006526）',
-              href: itSupportNoticePdf,
-              external: true,
+              href: '#it-support-provider',
             },
             { term: 'ITツールNo.', text: 'DL07-0046762' },
             { term: 'ITツール管理コード', text: 'CHOBA-BASIC-01' },
             { term: '登録ツール名', text: 'SIA帳場スタンダード年付' },
+            { term: '関連特許', text: '特願2026-215614（会計処理支援システム、会計処理支援方法及びプログラム）出願中' },
           ]}
         />
       </section>

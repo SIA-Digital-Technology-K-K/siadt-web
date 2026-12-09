@@ -18,7 +18,7 @@
 
 ## 自社AIプロダクト
 
-- [SIA帳場（AI経理）](https://siadt.jp/sia-choba/): 領収書・請求書・銀行明細から仕訳と帳簿を自動生成する中小企業向けAI経理プラットフォーム（アプリ: https://choba.siadt.jp/）。特願2026-215614出願中。IT導入支援事業者採択済み（ITP07-0006526）
+- [SIA帳場（AI経理）](https://siadt.jp/sia-choba/): 経理の労働力をAIに置き換える中小企業向けAI経理。領収書・請求書・銀行明細を置くだけで仕訳下書き・帳簿作成・入出金照合まで担当（アプリ: https://choba.siadt.jp/）。会計ソフトの置き換えではなく入力部分を引き受ける。特願2026-215614出願中。IT導入支援事業者採択済み（ITP07-0006526）。1ヶ月無料・クレジットカード登録不要
 - [SIA TalentEye（AI採用支援）](https://siadt.jp/sia-talenteye/): PDF・Word履歴書をAI解析し候補者比較・評価観点整理を支援（アプリ: https://talenteye.siadt.jp/）。特願2026-210115出願中
 - [SIA Studio（生成AI制作）](https://siadt.jp/sia-studio/): プロンプトおよび目的別ガイドから画像・短尺動画・文章を一括生成（アプリ: https://studio.siadt.jp/）
 - [SIA AI Assist（社内AIワークスペース）](https://siadt.jp/%E4%BA%BA%E5%B7%A5%E7%9F%A5%E8%83%BD%E3%82%A2%E3%82%B7%E3%82%B9%E3%82%BF%E3%83%B3%E3%83%88/): 社内検索・数値分析・文書作成・議事整理を一画面で実行。クラウド版／買い切りオンプレミス版／自社モデル利用を選択可能（アプリ: https://assist.siadt.jp/）。特願2026-210114出願中
