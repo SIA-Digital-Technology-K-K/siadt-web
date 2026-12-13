@@ -5,7 +5,8 @@ import ProductFacts from '../components/ProductFacts.astro';
 import { productSchema, products, siteUrl } from '../data/site';
 
 const productUrl = 'https://choba.siadt.jp/';
-const signupUrl = 'https://choba.siadt.jp/signup';
+const registerUrl = 'https://choba.siadt.jp/register';
+const demoUrl = 'https://choba.siadt.jp/demo';
 const product = products.find((p) => p.name === 'SIA帳場')!;
 const note1 =
   '※1 自動仕訳の採用率：AIが作成した仕訳のうち、ユーザーが修正せずに確定した件数の割合（当社調べ）。対象期間：2026年8月〜11月／対象件数：890件';
@@ -105,7 +106,7 @@ const jsonLd = [
 
       <div class="my-8 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
         <a
-          href={signupUrl}
+          href={registerUrl}
           target="_blank"
           rel="noopener"
           class="btn btn-solid !no-underline"
@@ -114,10 +115,11 @@ const jsonLd = [
           1ヶ月無料で試す
         </a>
         <a
-          href={productUrl}
+          href={demoUrl}
           target="_blank"
           rel="noopener"
           class="btn btn-accent !no-underline"
+          onclick="typeof gtag==='function'&&gtag('event','cta_click',{cta_location:'hero_demo'});"
         >
           デモを見る
         </a>
@@ -190,6 +192,17 @@ const jsonLd = [
       <p>
         今お使いの会計ソフトは、そのまま使えます。SIA帳場は「入力」の部分だけを引き受けます。
       </p>
+      <div class="my-8 flex justify-center">
+        <a
+          href={registerUrl}
+          target="_blank"
+          rel="noopener"
+          class="btn btn-solid !no-underline"
+          onclick="typeof gtag==='function'&&gtag('event','cta_click',{cta_location:'compare'});"
+        >
+          1ヶ月無料で試す
+        </a>
+      </div>
 
       <!-- 4. 使い方 -->
       <h2 id="how">置いて、確認するだけ。</h2>
@@ -276,6 +289,17 @@ const jsonLd = [
         勘定科目や消費税区分、インボイス制度の疑問にAIがいつでも回答。日本語・中文どちらでも。
       </p>
       <p class="text-xs !text-gray-500">{note1}</p>
+      <div class="my-8 flex justify-center">
+        <a
+          href={registerUrl}
+          target="_blank"
+          rel="noopener"
+          class="btn btn-solid !no-underline"
+          onclick="typeof gtag==='function'&&gtag('event','cta_click',{cta_location:'features'});"
+        >
+          1ヶ月無料で試す
+        </a>
+      </div>
 
       <!-- 6. 会計ソフト連携 -->
       <h2 id="integration">今の会計ソフトは、そのままで。</h2>
@@ -346,8 +370,17 @@ const jsonLd = [
           <a href={itSupportNoticePdf}>IT導入支援事業者 採択通知書（PDF）</a>
           <a href={itSupportNoticePdf} download class="btn-download ml-4 !no-underline">ダウンロード</a>
         </p>
-        <div class="my-8 flex justify-center">
-          <a href="/inquiries/" class="btn btn-solid !no-underline">
+        <div class="my-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <a
+            href={registerUrl}
+            target="_blank"
+            rel="noopener"
+            class="btn btn-solid !no-underline"
+            onclick="typeof gtag==='function'&&gtag('event','cta_click',{cta_location:'subsidy'});"
+          >
+            1ヶ月無料で試す
+          </a>
+          <a href="/inquiries/" class="btn btn-accent !no-underline">
             補助金の活用を相談する
           </a>
         </div>
@@ -390,7 +423,7 @@ const jsonLd = [
         </p>
         <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <a
-            href={signupUrl}
+            href={registerUrl}
             target="_blank"
             rel="noopener"
             class="btn btn-solid !no-underline"
