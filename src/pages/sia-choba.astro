@@ -5,6 +5,7 @@ import ProductFacts from '../components/ProductFacts.astro';
 import { productSchema, products, siteUrl } from '../data/site';
 
 const productUrl = 'https://choba.siadt.jp/';
+const signupUrl = 'https://choba.siadt.jp/signup';
 const product = products.find((p) => p.name === 'SIA帳場')!;
 const note1 =
   '※1 自動仕訳の採用率：AIが作成した仕訳のうち、ユーザーが修正せずに確定した件数の割合（当社調べ）。対象期間：2026年8月〜11月／対象件数：890件';
@@ -104,10 +105,11 @@ const jsonLd = [
 
       <div class="my-8 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
         <a
-          href={productUrl}
+          href={signupUrl}
           target="_blank"
           rel="noopener"
           class="btn btn-solid !no-underline"
+          onclick="typeof gtag==='function'&&gtag('event','cta_click',{cta_location:'hero'});"
         >
           1ヶ月無料で試す
         </a>
@@ -388,10 +390,11 @@ const jsonLd = [
         </p>
         <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <a
-            href={productUrl}
+            href={signupUrl}
             target="_blank"
             rel="noopener"
             class="btn btn-solid !no-underline"
+            onclick="typeof gtag==='function'&&gtag('event','cta_click',{cta_location:'footer'});"
           >
             1ヶ月無料で試す
           </a>
