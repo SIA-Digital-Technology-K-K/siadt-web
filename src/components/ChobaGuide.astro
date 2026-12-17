@@ -29,7 +29,7 @@
   const success = dialog.querySelector<HTMLElement>('[data-success]')!;
   function track(event: string) {
     const { gtag } = window as Window & { gtag?: (...args: unknown[]) => void };
-    gtag?.('event', event, { cta_location: source.value });
+    gtag?.('event', event, { send_to: 'G-D8PMM1QVBC', cta_location: source.value });
   }
   dialog.querySelector('button')!.onclick = () => dialog.close();
   document.querySelectorAll<HTMLButtonElement>('[data-guide]').forEach(button => {
