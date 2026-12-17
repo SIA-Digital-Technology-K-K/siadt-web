@@ -1,0 +1,136 @@
+/* Shared SaaS product landing layout (aligned with /sia-choba/) */
+.product-landing .hero {
+  background: linear-gradient(115deg, #edf8f5, #f7fafb);
+  padding: 40px 20px;
+  text-align: center;
+}
+.product-landing .hero span {
+  display: inline-block;
+}
+.product-landing .content {
+  max-width: 1000px;
+  padding: 0 20px 40px;
+  margin: auto;
+  color: #354656;
+  line-height: 1.85;
+}
+.product-landing .content section {
+  padding: 38px 0;
+  border-bottom: 1px solid #dce6e5;
+}
+.product-landing .content h2 {
+  font-size: clamp(21px, 3vw, 27px);
+  font-weight: 700;
+  color: #102a32;
+  margin-bottom: 18px;
+}
+.product-landing .steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  counter-reset: step;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.product-landing .steps li {
+  overflow-wrap: anywhere;
+  border-top: 2px solid #83c9bb;
+  padding-top: 12px;
+  font-size: 15px;
+}
+.product-landing .steps h3 {
+  font-weight: 700;
+  font-size: 17px;
+  margin-bottom: 6px;
+  color: #102a32;
+}
+.product-landing .steps h3::before {
+  counter-increment: step;
+  content: counter(step, decimal-leading-zero);
+  margin-right: 10px;
+  color: #007263;
+}
+.product-landing details {
+  padding: 13px 0;
+  overflow-wrap: anywhere;
+}
+.product-landing details + details {
+  border-top: 1px solid #e4eaea;
+}
+.product-landing summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: #183d42;
+}
+.product-landing details[open] summary {
+  margin-bottom: 12px;
+}
+.product-landing .content a:not(.product-cta__primary):not(.product-cta__secondary) {
+  color: #00665d;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.product-landing .product-entity {
+  margin-top: 0;
+  border: none;
+}
+.product-landing .feature-grid {
+  display: grid;
+  gap: 12px;
+  margin: 16px 0;
+}
+.product-landing .feature-grid--3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+.product-landing .feature-grid--2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+.product-landing .feature-card {
+  border: 1px solid #dce6e5;
+  border-radius: 12px;
+  background: #fff;
+  padding: 16px 18px;
+}
+.product-landing .feature-card strong {
+  display: block;
+  color: #102a32;
+  margin-bottom: 4px;
+}
+.product-landing .shot {
+  margin: 24px 0 8px;
+  text-align: center;
+}
+.product-landing .shot img {
+  width: 100%;
+  max-width: 1000px;
+  border-radius: 12px;
+  border: 1px solid #dce6e5;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 4%);
+}
+.product-landing .shot figcaption {
+  margin-top: 10px;
+  font-size: 13px;
+  color: #64748b;
+}
+.product-landing .note {
+  font-size: 12px;
+  color: #64748b;
+}
+.product-landing .trust {
+  margin-top: 12px;
+  font-size: 14px;
+  color: #475569;
+}
+@media (max-width: 720px) {
+  .product-landing .steps,
+  .product-landing .feature-grid--3,
+  .product-landing .feature-grid--2 {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .product-landing .hero,
+  .product-landing .content section {
+    padding-block: 26px;
+  }
+}

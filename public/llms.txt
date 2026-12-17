@@ -19,9 +19,9 @@
 ## 自社AIプロダクト
 
 - [SIA帳場（AI経理）](https://siadt.jp/sia-choba/): 中小企業向けAI経理。領収書・請求書・銀行明細から仕訳の下書き、入出金照合、帳簿作成を自動化（アプリ: https://choba.siadt.jp/）。会計ソフト連携・CSV出力は対応予定。特願2026-215614出願中。IT導入支援事業者採択済み（ITP07-0006526）。月額3,980円（税込）から。1ヶ月無料体験・カード登録不要・自動課金なし。[サービス資料の無料ダウンロード（メールアドレス入力）](https://siadt.jp/sia-choba/#materials)
-- [SIA TalentEye（AI採用支援）](https://siadt.jp/sia-talenteye/): PDF・Word履歴書をAI解析し候補者比較・評価観点整理を支援（アプリ: https://talenteye.siadt.jp/）。特願2026-210115出願中
-- [SIA Studio（生成AI制作）](https://siadt.jp/sia-studio/): プロンプトおよび目的別ガイドから画像・短尺動画・文章を一括生成（アプリ: https://studio.siadt.jp/）
-- [SIA AI Assist（社内AIワークスペース）](https://siadt.jp/%E4%BA%BA%E5%B7%A5%E7%9F%A5%E8%83%BD%E3%82%A2%E3%82%B7%E3%82%B9%E3%82%BF%E3%83%B3%E3%83%88/): 社内検索・数値分析・文書作成・議事整理を一画面で実行。クラウド版／買い切りオンプレミス版／自社モデル利用を選択可能（アプリ: https://assist.siadt.jp/）。特願2026-210114出願中
+- [SIA TalentEye（AI採用）](https://siadt.jp/sia-talenteye/): 中小企業向けAI採用支援。PDF・Word履歴書をAI解析し、候補者の経験・スキル整理と比較・ランキングを支援（アプリ: https://talenteye.siadt.jp/）。最終合否は採用担当者が判断。無料トライアルあり。特願2026-210115出願中。[基本情報](https://siadt.jp/sia-talenteye/#product)
+- [SIA Studio（生成AI制作）](https://siadt.jp/sia-studio/): プロンプトおよび目的別ガイドから画像・短尺動画・文章を一括生成するAIクリエイティブツール（アプリ: https://studio.siadt.jp/）。会社案内・商品紹介・SNS/広告素材向け。無料トライアルあり。[基本情報](https://siadt.jp/sia-studio/#product)
+- [SIA AI Assist（社内AI）](https://siadt.jp/%E4%BA%BA%E5%B7%A5%E7%9F%A5%E8%83%BD%E3%82%A2%E3%82%B7%E3%82%B9%E3%82%BF%E3%83%B3%E3%83%88/): 社内検索・数値分析・文書作成・議事整理を一画面で実行する社内AIワークスペース。クラウド版／買い切りオンプレミス版／自社モデル利用を選択可能（アプリ: https://assist.siadt.jp/）。オンプレミス・自社モデルでは社外送信なし。特願2026-210114出願中。[基本情報](https://siadt.jp/%E4%BA%BA%E5%B7%A5%E7%9F%A5%E8%83%BD%E3%82%A2%E3%82%B7%E3%82%B9%E3%82%BF%E3%83%B3%E3%83%88/#product)
 - [AIエッジ計算製品](https://siadt.jp/%E3%83%8F%E3%83%BC%E3%83%89%E3%82%A6%E3%82%A7%E3%82%A2%E8%A3%BD%E5%93%81/): クラウド非依存で現場リアルタイム映像解析を行うエッジサーバー（Rockchip RK3588ゲートウェイ等）
 - [緣側（えんがわ）](https://engawa-app.jp/): 高齢者向けAI会話・見守り支援サービス（特許第7917241号登録技術）
 - [日本通（Nihontsu）](https://livein-japan.com/): 交通運行・災害速報・行政案内などの公式情報を多言語で集約する在日外国人向け生活情報サービス
