@@ -1,27 +1,92 @@
-/* Shared SaaS product landing layout (aligned with /sia-choba/) */
+/* Shared SaaS product landing — colors via --pl-* (per-product theme on .product-landing) */
+
+.product-landing {
+  --pl-primary: #00665d;
+  --pl-primary-hover: #004940;
+  --pl-accent: #83c9bb;
+  --pl-step: #007263;
+  --pl-hero-from: #edf8f5;
+  --pl-hero-to: #f7fafb;
+  --pl-heading: #102a32;
+  --pl-summary: #183d42;
+  --pl-link: #00665d;
+  --pl-cta-soft: #e5f7f2;
+  --pl-border: color-mix(in srgb, var(--pl-primary) 18%, #e8eef2);
+  --pl-body: #354656;
+}
+
+/* SIA TalentEye — app cyan / navy */
+.product-landing.theme-talenteye {
+  --pl-primary: #0891b2;
+  --pl-primary-hover: #0e7490;
+  --pl-accent: #70d8ec;
+  --pl-step: #0891b2;
+  --pl-hero-from: #e0f4fa;
+  --pl-hero-to: #f5fafc;
+  --pl-heading: #081c44;
+  --pl-summary: #0c2d5a;
+  --pl-link: #0891b2;
+  --pl-cta-soft: #e0f4fa;
+}
+
+/* SIA Studio — app sky blue */
+.product-landing.theme-studio {
+  --pl-primary: #4ba8e8;
+  --pl-primary-hover: #2e7fc0;
+  --pl-accent: #6fc0f5;
+  --pl-step: #4ba8e8;
+  --pl-hero-from: #e8f4fc;
+  --pl-hero-to: #f7fafc;
+  --pl-heading: #1a3a5c;
+  --pl-summary: #2e5a8c;
+  --pl-link: #3a8fd0;
+  --pl-cta-soft: #e8f4fc;
+}
+
+/* SIA AI Assist — app indigo */
+.product-landing.theme-assist {
+  --pl-primary: #4361ee;
+  --pl-primary-hover: #3451d6;
+  --pl-accent: #93a4f8;
+  --pl-step: #4361ee;
+  --pl-hero-from: #dfe7ff;
+  --pl-hero-to: #f7f8fb;
+  --pl-heading: #172134;
+  --pl-summary: #2a3a5c;
+  --pl-link: #4361ee;
+  --pl-cta-soft: #eef1ff;
+}
+
 .product-landing .hero {
-  background: linear-gradient(115deg, #edf8f5, #f7fafb);
+  background: linear-gradient(115deg, var(--pl-hero-from), var(--pl-hero-to));
   padding: 40px 20px;
   text-align: center;
 }
 .product-landing .hero span {
   display: inline-block;
 }
+.product-landing__kicker {
+  display: block;
+  margin-bottom: 1rem;
+  font-size: 0.875rem;
+  letter-spacing: 0.04em;
+  color: var(--pl-summary);
+}
 .product-landing .content {
   max-width: 1000px;
   padding: 0 20px 40px;
   margin: auto;
-  color: #354656;
+  color: var(--pl-body);
   line-height: 1.85;
 }
 .product-landing .content section {
   padding: 38px 0;
-  border-bottom: 1px solid #dce6e5;
+  border-bottom: 1px solid var(--pl-border);
 }
 .product-landing .content h2 {
   font-size: clamp(21px, 3vw, 27px);
   font-weight: 700;
-  color: #102a32;
+  color: var(--pl-heading);
   margin-bottom: 18px;
 }
 .product-landing .steps {
@@ -35,7 +100,7 @@
 }
 .product-landing .steps li {
   overflow-wrap: anywhere;
-  border-top: 2px solid #83c9bb;
+  border-top: 2px solid var(--pl-accent);
   padding-top: 12px;
   font-size: 15px;
 }
@@ -43,31 +108,31 @@
   font-weight: 700;
   font-size: 17px;
   margin-bottom: 6px;
-  color: #102a32;
+  color: var(--pl-heading);
 }
 .product-landing .steps h3::before {
   counter-increment: step;
   content: counter(step, decimal-leading-zero);
   margin-right: 10px;
-  color: #007263;
+  color: var(--pl-step);
 }
 .product-landing details {
   padding: 13px 0;
   overflow-wrap: anywhere;
 }
 .product-landing details + details {
-  border-top: 1px solid #e4eaea;
+  border-top: 1px solid var(--pl-border);
 }
 .product-landing summary {
   cursor: pointer;
   font-weight: 600;
-  color: #183d42;
+  color: var(--pl-summary);
 }
 .product-landing details[open] summary {
   margin-bottom: 12px;
 }
 .product-landing .content a:not(.product-cta__primary):not(.product-cta__secondary) {
-  color: #00665d;
+  color: var(--pl-link);
   text-decoration: underline;
   text-underline-offset: 4px;
 }
@@ -87,15 +152,21 @@
   grid-template-columns: repeat(2, 1fr);
 }
 .product-landing .feature-card {
-  border: 1px solid #dce6e5;
+  border: 1px solid var(--pl-border);
   border-radius: 12px;
   background: #fff;
   padding: 16px 18px;
 }
 .product-landing .feature-card strong {
   display: block;
-  color: #102a32;
+  color: var(--pl-heading);
   margin-bottom: 4px;
+}
+.product-landing .feature-card .badge {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--pl-primary);
+  margin: 0 0 6px;
 }
 .product-landing .shot {
   margin: 24px 0 8px;
@@ -105,7 +176,7 @@
   width: 100%;
   max-width: 1000px;
   border-radius: 12px;
-  border: 1px solid #dce6e5;
+  border: 1px solid var(--pl-border);
   box-shadow: 0 1px 2px rgb(0 0 0 / 4%);
 }
 .product-landing .shot figcaption {
