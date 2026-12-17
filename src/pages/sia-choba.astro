@@ -1,12 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
-import PageHero from '../components/PageHero.astro';
 import ProductFacts from '../components/ProductFacts.astro';
 import { productSchema, products, siteUrl } from '../data/site';
 
 const productUrl = 'https://choba.siadt.jp/';
 const registerUrl = 'https://choba.siadt.jp/register';
 const demoUrl = 'https://choba.siadt.jp/demo';
+const trialLabel = '無料ではじめる';
+const trialTerms = '1ヶ月無料・クレジットカード登録不要・自動課金なし';
 const product = products.find((p) => p.name === 'SIA帳場')!;
 const note1 =
   '※1 自動仕訳の採用率：AIが作成した仕訳のうち、ユーザーが修正せずに確定した件数の割合（当社調べ）。対象期間：2026年8月〜11月／対象件数：890件';
@@ -90,63 +91,51 @@ const jsonLd = [
   ogImage="/images/sia-choba-hero.png"
   jsonLd={jsonLd}
 >
-  <PageHero title="AIが、経理担当者になる。" />
-
-  <main class="mx-auto max-w-4xl px-4 py-14">
-    <div class="prose-body">
-      <!-- 1. ファーストビュー（H1 は PageHero） -->
-      <p class="!mb-2 !mt-0 text-sm font-semibold tracking-wide !text-gray-500">中小企業のためのAI経理</p>
-      <p>
-        領収書・請求書・銀行明細を置くだけ。<br />
-        仕訳の下書きから帳簿作成、入出金の照合まで、AIが担当します。<br />
-        あなたの仕事は「確認」だけです。
-      </p>
-      <p class="!my-4 text-base font-semibold !text-gray-900">
-        記帳の入力作業を、確認だけに。月額は記帳代行のおよそ1/10<sup class="footnote-mark">※2</sup>。
-      </p>
-      <p class="!my-4 inline-flex rounded-lg bg-surface px-4 py-2 text-sm font-semibold !text-gray-900">
-        自動仕訳の採用率 90%以上<sup class="footnote-mark">※1</sup>
-      </p>
-      <p class="!mt-1 text-xs !text-gray-500">{note1}</p>
-      <p class="!mt-1 text-xs !text-gray-500">{note2}</p>
-
-      <div class="my-8 flex flex-col items-center gap-3">
-        <a
-          href={registerUrl}
-          target="_blank"
-          rel="noopener"
-          class="btn btn-solid !no-underline"
-          onclick="typeof gtag==='function'&&gtag('event','cta_click',{cta_location:'hero'});"
-        >
-          1ヶ月無料で試す
-        </a>
-        <p class="!m-0 text-center text-sm !text-gray-500">
-          クレジットカード登録不要・自動課金なし<br />
-          継続時は月額3,980円（税込）〜
-        </p>
-        <a
-          href={demoUrl}
-          target="_blank"
-          rel="noopener"
-          class="text-sm font-medium text-accent underline-offset-2 hover:underline !no-underline"
-          onclick="typeof gtag==='function'&&gtag('event','cta_click',{cta_location:'hero_demo'});"
-        >
-          先に画面デモを見る
-        </a>
+  <main>
+    <section class="bg-ink text-white">
+      <div class="mx-auto grid max-w-6xl items-center gap-8 px-5 py-10 lg:grid-cols-2 lg:gap-12 lg:py-14">
+        <div class="text-center lg:text-left">
+          <p class="text-sm font-semibold tracking-wide text-accent">SIA帳場 ｜ 中小企業のためのAI経理</p>
+          <h1 class="mt-4 text-[clamp(1.75rem,7vw,3.25rem)] leading-tight font-bold">AIが、<br />経理担当者になる。</h1>
+          <p class="mx-auto mt-5 max-w-lg text-left leading-8 text-gray-200 lg:mx-0 lg:text-lg">
+            領収書・請求書・銀行明細をアップロードするだけ。AIが仕訳を下書きし、入出金を照合します。内容を確認して確定すれば、帳簿も自動で作成されます。
+          </p>
+          <div class="mt-7 flex flex-col items-center gap-3 lg:items-start">
+            <a
+              href={registerUrl}
+              target="_blank"
+              rel="noopener"
+              class="btn btn-solid w-full text-center !text-lg sm:w-auto"
+              onclick="typeof gtag==='function'&&gtag('event','cta_click',{cta_location:'hero'});"
+            >
+              {trialLabel}
+            </a>
+            <p class="text-sm leading-6 text-gray-300">{trialTerms}<br />継続時は月額3,980円（税込）〜</p>
+            <a
+              href={demoUrl}
+              target="_blank"
+              rel="noopener"
+              class="text-sm underline underline-offset-4 hover:text-accent"
+              onclick="typeof gtag==='function'&&gtag('event','cta_click',{cta_location:'hero_demo'});"
+            >
+              操作画面をデモで見る
+            </a>
+          </div>
+        </div>
+        <figure class="mx-auto w-full max-w-lg">
+          <img
+            src="/images/sia-choba-ui-journal.png"
+            alt="SIA帳場の仕訳一覧画面 — AIが作成した仕訳を状態ごとに確認"
+            class="w-full rounded-xl"
+            width="1200"
+            height="1200"
+            fetchpriority="high"
+          />
+          <figcaption class="mt-3 text-center text-sm text-gray-300">仕訳一覧：「要確認」の仕訳をまとめてチェック</figcaption>
+        </figure>
       </div>
-
-      <figure class="!my-8 text-center">
-        <img
-          src="/images/sia-choba-hero.png"
-          alt="SIA帳場 — AIが、経理担当者になる。入力ではなく、確認だけ。自動仕訳の採用率90%以上"
-          class="mx-auto w-full max-w-4xl rounded-xl shadow-sm"
-          width="1800"
-          height="1200"
-          loading="eager"
-          fetchpriority="high"
-        />
-      </figure>
-
+    </section>
+    <div class="prose-body mx-auto max-w-4xl px-4 pt-4 pb-14">
       <!-- 2. 課題提起 -->
       <h2>経理の時間、ほとんどが「入力」に消えていませんか。</h2>
       <p>
@@ -211,10 +200,10 @@ const jsonLd = [
           class="btn btn-solid !no-underline"
           onclick="typeof gtag==='function'&&gtag('event','cta_click',{cta_location:'compare'});"
         >
-          1ヶ月無料で試す
+          {trialLabel}
         </a>
         <p class="!m-0 text-center text-sm !text-gray-500">
-          クレジットカード登録不要・自動課金なし／継続時は月額3,980円（税込）〜
+          {trialTerms}<br />継続時は月額3,980円（税込）〜
         </p>
       </div>
 
@@ -243,19 +232,7 @@ const jsonLd = [
       <p>
         書類から勘定科目・税区分を判定し、仕訳の下書きを作成。採用率は90%以上<sup class="footnote-mark">※1</sup>。
       </p>
-      <figure class="!my-10 text-center">
-        <img
-          src="/images/sia-choba-ui-journal.png"
-          alt="SIA帳場の仕訳一覧画面 — AIが作成した仕訳を状態ごとに確認"
-          class="mx-auto w-full max-w-4xl rounded-xl border border-gray-200 shadow-sm"
-          width="1200"
-          height="1200"
-          loading="lazy"
-        />
-        <figcaption class="!mt-3 text-sm !text-gray-500">
-          実際の操作画面：AIが作成した仕訳を、確認済み・要確認などの状態ごとに確認できます。
-        </figcaption>
-      </figure>
+      <p class="text-xs !text-gray-500">{note1}</p>
 
       <h3>使うほど賢くなる自動照合</h3>
       <p>
@@ -289,7 +266,6 @@ const jsonLd = [
       <p>
         勘定科目や消費税区分、インボイス制度の疑問にAIがいつでも回答。日本語・中文どちらでも。
       </p>
-      <p class="text-xs !text-gray-500">{note1}</p>
       <div class="my-8 flex flex-col items-center gap-3">
         <a
           href={registerUrl}
@@ -298,10 +274,10 @@ const jsonLd = [
           class="btn btn-solid !no-underline"
           onclick="typeof gtag==='function'&&gtag('event','cta_click',{cta_location:'features'});"
         >
-          1ヶ月無料で試す
+          {trialLabel}
         </a>
         <p class="!m-0 text-center text-sm !text-gray-500">
-          クレジットカード登録不要・自動課金なし／継続時は月額3,980円（税込）〜
+          {trialTerms}<br />継続時は月額3,980円（税込）〜
         </p>
       </div>
 
@@ -374,7 +350,7 @@ const jsonLd = [
           <a href={itSupportNoticePdf}>IT導入支援事業者 採択通知書（PDF）</a>
           <a href={itSupportNoticePdf} download class="btn-download ml-4 !no-underline">ダウンロード</a>
         </p>
-        <div class="my-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+        <div class="my-8 flex flex-col items-center gap-3">
           <a
             href={registerUrl}
             target="_blank"
@@ -382,15 +358,13 @@ const jsonLd = [
             class="btn btn-solid !no-underline"
             onclick="typeof gtag==='function'&&gtag('event','cta_click',{cta_location:'subsidy'});"
           >
-            1ヶ月無料で試す
+            {trialLabel}
           </a>
-          <a href="/inquiries/" class="btn btn-accent !no-underline">
-            補助金の活用を相談する
-          </a>
+          <p class="!m-0 text-center text-sm !text-gray-500">
+            {trialTerms}<br />継続時は月額3,980円（税込）〜
+          </p>
+          <a href="/inquiries/" class="text-sm !text-ink">補助金の活用を相談する</a>
         </div>
-        <p class="!mt-2 text-center text-sm !text-gray-500">
-          クレジットカード登録不要・自動課金なし／継続時は月額3,980円（税込）〜
-        </p>
       </section>
 
       <!-- 9. 安心して使える理由（控えめ） -->
@@ -426,9 +400,9 @@ const jsonLd = [
       <section class="mt-16 rounded-2xl bg-surface px-6 py-12 text-center md:px-10">
         <h2 class="!mt-0 text-2xl font-bold text-gray-900 md:text-3xl">入力作業は、今日で終わりにしませんか。</h2>
         <p class="mx-auto mt-4 max-w-xl text-gray-600">
-          記帳代行の約1/10の月額<sup class="footnote-mark">※2</sup>。まずは1ヶ月無料。クレジットカード登録不要、自動課金もありません。
+          まずはお手元の領収書で、AIが作成する仕訳の下書きをご確認ください。
         </p>
-        <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+        <div class="mt-8 flex flex-col items-center gap-3">
           <a
             href={registerUrl}
             target="_blank"
@@ -436,15 +410,13 @@ const jsonLd = [
             class="btn btn-solid !no-underline"
             onclick="typeof gtag==='function'&&gtag('event','cta_click',{cta_location:'footer'});"
           >
-            1ヶ月無料で試す
+            {trialLabel}
           </a>
-          <a href="/inquiries/" class="btn btn-accent !text-ink !border-ink hover:!bg-ink hover:!text-white !no-underline">
-            お問い合わせ
-          </a>
+          <p class="!m-0 text-sm !text-gray-500">
+            {trialTerms}<br />継続時は月額3,980円（税込）〜
+          </p>
+          <a href="/inquiries/" class="text-sm !text-ink">お問い合わせ</a>
         </div>
-        <p class="!mt-4 text-sm text-gray-500">
-          継続時は月額3,980円（税込）〜
-        </p>
       </section>
 
       <section class="product-entity" aria-label="製品の基本情報" id="product">
@@ -478,3 +450,15 @@ const jsonLd = [
     </div>
   </main>
 </Base>
+
+<style>
+  main a.btn-solid {
+    background: var(--color-accent);
+    color: var(--color-ink);
+    min-width: 13rem;
+    text-align: center;
+  }
+  main a.btn-solid:hover {
+    background: var(--color-hoveraccent);
+  }
+</style>
