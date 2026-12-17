@@ -214,7 +214,8 @@ export const products = [
     appUrl: 'https://choba.siadt.jp/',
     image: `${siteUrl}/images/sia-choba-hero.png`,
     description:
-      'SIAデジタルテクノロジー株式会社が提供する中小企業向けAI経理。領収書・請求書・銀行明細を置くだけで、AIが仕訳の下書きから帳簿作成・入出金照合まで担当（特願2026-215614出願中）。今の会計ソフトはそのまま。IT導入支援事業者採択済み（ITP07-0006526）。1ヶ月無料で試用可能。',
+      'SIAデジタルテクノロジー株式会社が提供する中小企業向けAI経理。領収書・請求書・銀行明細から仕訳の下書き、入出金照合、帳簿作成を自動化（特願2026-215614出願中）。IT導入支援事業者採択済み（ITP07-0006526）。月額3,980円（税込）から。1ヶ月無料体験あり。',
+    monthlyPriceFrom: 3980,
     applicationCategory: 'FinanceApplication',
     award: '中小企業デジタル化・AI導入支援事業費補助金 IT導入支援事業者採択（2026年10月19日）',
     featureList: [
@@ -223,7 +224,6 @@ export const products = [
       '仕訳帳・総勘定元帳・試算表などの帳簿自動作成',
       '経営レポート・ダッシュボード',
       '24時間AI財務・税務相談（日本語・中文）',
-      '既存会計ソフトへのCSV連携',
     ],
   },
   {
@@ -452,9 +452,18 @@ export function productSchema(opts: {
             operatingSystem: 'Web',
             offers: {
               '@type': 'Offer',
-              price: '0',
+              price: 'monthlyPriceFrom' in product ? String(product.monthlyPriceFrom) : '0',
               priceCurrency: 'JPY',
-              description: '無料トライアル利用可能（詳細は公式サイトまたはお問い合わせにてご案内）',
+              ...('monthlyPriceFrom' in product ? {
+                description: '月額3,980円（税込）から。無料体験は1ヶ月間で、カード登録不要・自動課金なし。',
+                priceSpecification: {
+                  '@type': 'UnitPriceSpecification',
+                  price: product.monthlyPriceFrom,
+                  priceCurrency: 'JPY',
+                  billingDuration: 'P1M',
+                  valueAddedTaxIncluded: true,
+                },
+              } : { description: '無料トライアル利用可能（詳細は公式サイトまたはお問い合わせにてご案内）' }),
               url: 'appUrl' in product && product.appUrl ? product.appUrl : product.url,
               availability: 'https://schema.org/InStock',
               seller: org,

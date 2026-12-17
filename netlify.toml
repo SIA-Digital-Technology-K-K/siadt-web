@@ -4,9 +4,14 @@
 
 # Netlify Forms:
 # 1) Project → Forms → Form detection を Enable（必須。未設定だと POST が 404 になる）
-# 2) デプロイ後、Build log に "contact / contact-zh / enterprise-order" が検出されること
+# 2) デプロイ後、Build log に "contact / contact-zh / enterprise-order / choba-guide" が検出されること
 # 3) Form notifications → Email notification 宛先: service@siadt.jp
 # 静的検出用 HTML: public/__forms.html（ビルド後 dist/__forms.html）
+
+[[headers]]
+  for = "/files/sia-choba-guide.pdf"
+  [headers.values]
+    X-Robots-Tag = "noindex"
 
 [[headers]]
   for = "/llms.txt"
