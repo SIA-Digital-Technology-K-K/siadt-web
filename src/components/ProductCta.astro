@@ -1,0 +1,87 @@
+---
+interface Props {
+  /** 製品アプリの無料開始URL */
+  primaryHref: string;
+  /** CTA配置場所（GA4 cta_location） */
+  location: string;
+  primaryLabel?: string;
+  secondaryHref?: string;
+  secondaryLabel?: string;
+  /** primary の GA4 イベント名 */
+  primaryEvent?: string;
+  /** secondary の GA4 イベント名 */
+  secondaryEvent?: string;
+}
+const {
+  primaryHref,
+  location,
+  primaryLabel = '無料ではじめる',
+  secondaryHref = '/inquiries/',
+  secondaryLabel = 'お問い合わせ',
+  primaryEvent = 'cta_click',
+  secondaryEvent = 'inquiry_click',
+} = Astro.props;
+
+const ga4Id = 'G-D8PMM1QVBC';
+---
+
+<div class="product-cta">
+  <a
+    href={primaryHref}
+    target="_blank"
+    rel="noopener"
+    class="product-cta__primary"
+    onclick={`typeof gtag==='function'&&gtag('event','${primaryEvent}',{send_to:'${ga4Id}',cta_location:'${location}'});`}
+  >
+    {primaryLabel}
+  </a>
+  <a
+    href={secondaryHref}
+    class="product-cta__secondary"
+    onclick={`typeof gtag==='function'&&gtag('event','${secondaryEvent}',{send_to:'${ga4Id}',cta_location:'${location}'});`}
+  >
+    {secondaryLabel}
+  </a>
+</div>
+<style>
+  .product-cta {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 12px;
+    max-width: 550px;
+    margin: 24px auto 0;
+  }
+  .product-cta :is(a) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 1px solid #00665d;
+    border-radius: 8px;
+    min-height: 52px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .product-cta__primary {
+    background: #00665d;
+    color: white;
+  }
+  .product-cta__primary:hover {
+    background: #004940;
+  }
+  .product-cta__secondary {
+    background: white;
+    color: #00665d;
+  }
+  .product-cta__secondary:hover {
+    background: #e5f7f2;
+  }
+  @media (max-width: 580px) {
+    .product-cta {
+      grid-template-columns: 1fr;
+      gap: 9px;
+    }
+  }
+</style>

@@ -235,9 +235,18 @@ const social = [
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
       gtag('config', 'AW-16504510155');
-      if (location.pathname === '/sia-choba/' || location.pathname === '/sia-choba') {
-        gtag('config', 'G-D8PMM1QVBC');
-      }
+      (function () {
+        var p = location.pathname.replace(/\/$/, '') || '/';
+        var ga4Pages = [
+          '/sia-choba',
+          '/sia-talenteye',
+          '/sia-studio',
+          '/人工知能アシスタント',
+        ];
+        if (ga4Pages.indexOf(p) !== -1) {
+          gtag('config', 'G-D8PMM1QVBC');
+        }
+      })();
     </script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />

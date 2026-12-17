@@ -1,11 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
-import PageHero from '../components/PageHero.astro';
 import ProductFacts from '../components/ProductFacts.astro';
-import { productSchema, products } from '../data/site';
+import ProductCta from '../components/ProductCta.astro';
+import { productSchema, products, siteUrl } from '../data/site';
+import '../styles/product-landing.css';
 
 const productUrl = 'https://talenteye.siadt.jp/';
 const product = products.find((p) => p.name === 'SIA TalentEye')!;
+const pageUrl = `${siteUrl}/sia-talenteye/`;
+
 const faqs = [
   {
     q: 'SIA TalentEyeはどの会社の製品ですか？',
@@ -19,158 +22,142 @@ const faqs = [
     q: '対応している履歴書の形式は何ですか？',
     a: 'PDFとWord形式です。',
   },
+  {
+    q: '無料で試せますか？',
+    a: 'はい。https://talenteye.siadt.jp/ から無料でお試しいただけます。導入や運用の相談はお問い合わせフォームからも受け付けています。',
+  },
+  {
+    q: '関連する特許はありますか？',
+    a: '関連技術として「日本語採用候補者評価システム、方法、及びプログラム」（特願2026-210115）を出願中です。',
+  },
+];
+
+const jsonLd = [
+  ...productSchema({ product, faqs }),
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'ホーム', item: `${siteUrl}/` },
+      { '@type': 'ListItem', position: 2, name: '製品情報', item: `${siteUrl}/製品情報/` },
+      { '@type': 'ListItem', position: 3, name: 'SIA TalentEye', item: pageUrl },
+    ],
+  },
 ];
 ---
 
 <Base
-  title="SIA TalentEye｜AI履歴書解析・採用支援ツール – SIAデジタルテクノロジー"
-  description="SIA TalentEyeは、SIAデジタルテクノロジー株式会社が提供する採用支援ツールです。PDF・Word履歴書をAIで解析し、候補者比較を支援します（特願2026-210115出願中）。公式サイト talenteye.siadt.jp。"
-  keywords="SIA TalentEye,AI採用ツール,履歴書 AI解析,書類選考 効率化,候補者比較,採用DX,SIAデジタルテクノロジー"
+  title="SIA TalentEye｜AIが履歴書選考を整理する。中小企業のためのAI採用"
+  description="SIA TalentEyeは中小企業向けのAI採用支援ツールです。PDF・Word履歴書をAIが解析し、候補者の経験・スキル整理と比較を支援。最終判断は採用担当者が行う設計。無料で試せます。公式サイト talenteye.siadt.jp。"
+  keywords="SIA TalentEye,AI採用,AI採用ツール,履歴書 AI解析,書類選考 効率化,候補者比較,採用DX,職務経歴書 AI,特願2026-210115,SIAデジタルテクノロジー"
   ogImage="/images/sia-talenteye-hero.png"
-  jsonLd={productSchema({ product, faqs })}
+  jsonLd={jsonLd}
 >
-  <PageHero title="SIA TalentEye" />
-
-  <main class="mx-auto max-w-4xl px-4 py-14">
-    <div class="prose-body">
-      <figure class="!my-8 text-center">
-        <img
-          src="/images/sia-talenteye-hero.png"
-          alt="SIA TalentEye — AIで履歴書選考をより効率的に"
-          class="mx-auto w-full max-w-4xl rounded-xl shadow-sm"
-          width="1024"
-          height="682"
-          loading="lazy"
-        />
-      </figure>
-
-      <div class="my-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
-        <a
-          href={productUrl}
-          target="_blank"
-          rel="noopener"
-          class="btn btn-solid !no-underline"
-        >
-          今すぐ無料で試す
-        </a>
-        <a href="/inquiries/" class="btn btn-accent !no-underline">お問い合わせ</a>
-      </div>
-
-      <h2>AIで、履歴書選考をより効率的に。</h2>
-      <p>
-        SIA TalentEyeは、PDF・Word形式の履歴書をAIが読み取り、候補者の経験・スキル・適性を整理する採用支援ツールです。
-        採用担当者の確認作業をサポートし、候補者比較をわかりやすくします。
+  <main class="product-landing">
+    <header class="hero" id="start">
+      <h1 class="mb-4 text-[clamp(1.7rem,4vw,2.9rem)] leading-snug font-bold">
+        <small class="mb-4 block text-sm tracking-wide text-teal-800">SIA TalentEye　｜　中小企業のためのAI採用</small>
+        <span>履歴書選考を、</span><span>確認だけに。</span>
+      </h1>
+      <p class="leading-7 text-slate-700">
+        SIA TalentEyeは、中小企業向けのAI採用支援ツールです。<br class="hidden sm:block" />
+        PDF・Word履歴書をAIが読み取り、候補者の経験・スキル・適性を整理し、比較しやすくします。
       </p>
-      <p>
-        AIを活用して企業の履歴書整理・候補者分析・人材スクリーニングを支援します。
-        人手による履歴書確認の負担を軽減し、評価の観点を揃えながら、採用担当者が候補者の特徴を素早く把握できるようサポートします。
-      </p>
+      <ProductCta primaryHref={productUrl} location="hero" primaryLabel="無料ではじめる" />
+      <p class="trust">最終的な選考判断は採用担当者が行います。AI分析は参考情報です。</p>
+    </header>
 
-      <figure class="!my-10 text-center">
-        <img
-          src="/images/sia-talenteye-ui.png"
-          alt="SIA TalentEyeの履歴書アップロード・求人要件入力・評価官選択画面"
-          class="mx-auto w-full max-w-4xl rounded-xl border border-gray-200 shadow-sm"
-          width="1024"
-          height="525"
-          loading="lazy"
-        />
-        <figcaption class="!mt-3 text-sm !text-gray-500">
-          実際の操作画面：履歴書のアップロードから求人要件の設定、評価観点の選択までを一連で進められます。
-        </figcaption>
-      </figure>
-
-      <h2>主な機能</h2>
-
-      <h3>1. 履歴書のAI解析</h3>
-      <p>
-        PDFまたはWord形式の履歴書をアップロードすると、AIが記載内容を読み取り、職歴・経験・スキルなどの情報を整理します。
-      </p>
-      <p><strong>対応形式：</strong>PDF、Word</p>
-
-      <h3>2. 候補者評価の整理</h3>
-      <p>
-        募集職種の条件や選考基準をもとに、候補者の強み、関連経験、確認すべきポイントを整理します。
-      </p>
-      <p class="rounded-lg border border-gray-200 bg-surface px-4 py-3 text-sm !leading-relaxed">
-        AIによる分析結果は、採用判断を補助するための参考情報です。最終的な選考判断は採用担当者が行います。
-      </p>
-
-      <h3>3. 候補者の比較・ランキング</h3>
-      <p>
-        複数の候補者を共通の基準で整理し、比較しやすい形で表示します。
-        確認したい経験やスキルの違いを把握しやすくし、書類選考をサポートします。
-      </p>
-      <figure class="!my-8 text-center">
-        <img
-          src="/images/sia-talenteye-ranking.png"
-          alt="SIA TalentEyeの候補者ランキング・詳細評価画面"
-          class="mx-auto w-full max-w-4xl rounded-xl border border-gray-200 shadow-sm"
-          width="1024"
-          height="597"
-          loading="lazy"
-        />
-        <figcaption class="!mt-3 text-sm !text-gray-500">
-          実際の操作画面：候補者の比較・ランキングと詳細評価（個人情報は加工済み）
-        </figcaption>
-      </figure>
-
-      <h2>ご利用の流れ</h2>
-      <ol>
-        <li>求人情報・選考条件を設定</li>
-        <li>PDFまたはWordの履歴書をアップロード</li>
-        <li>AIが候補者情報を整理・分析</li>
-        <li>採用担当者が結果を確認して選考</li>
-      </ol>
-
-      <h2>このような場面でご活用いただけます</h2>
-      <ul>
-        <li>応募者が多く、履歴書確認に時間がかかっている企業</li>
-        <li>候補者評価の基準を整理したい採用担当者</li>
-        <li>複数の候補者を効率的に比較したい企業</li>
-        <li>採用業務の一部にAIを活用したい中小企業</li>
-      </ul>
-
-      <h2>AI分析について</h2>
-      <p>
-        SIA TalentEyeの分析結果は、履歴書に記載された情報と設定された条件をもとに生成されます。
-        記載内容の正確性や候補者本人の能力を保証するものではありません。
-      </p>
-      <p>
-        採用に関する最終判断は、面接や確認を行ったうえで採用担当者が行ってください。
-      </p>
-
-      <h2>よくある質問</h2>
-      {
-        faqs.map((f) => (
-          <>
-            <h3>{f.q}</h3>
-            <p>{f.a}</p>
-          </>
-        ))
-      }
-
-      <h2>履歴書選考に、AIのサポートを。</h2>
-      <p>
-        SIA TalentEyeの機能や導入方法について、お気軽にお問い合わせください。
-      </p>
-      <div class="my-12 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
-        <a
-          href={productUrl}
-          target="_blank"
-          rel="noopener"
-          class="btn btn-solid !no-underline"
-        >
-          今すぐ無料で試す
-        </a>
-        <a href="/inquiries/" class="btn btn-accent !no-underline">お問い合わせ</a>
-      </div>
-
-      <section class="product-entity" aria-label="製品の基本情報">
-        <p>
-          SIA TalentEyeは、<a href="/企業情報/">SIAデジタルテクノロジー株式会社</a>が提供する採用支援ツールです。公式サイトは
-          <a href={productUrl} target="_blank" rel="noopener">talenteye.siadt.jp</a>。
+    <div class="content">
+      <section id="how">
+        <h2>履歴書から候補者比較まで、3つのステップ</h2>
+        <ol class="steps">
+          <li>
+            <h3>条件を設定</h3>
+            求人情報・選考条件・評価観点を設定します。共通の基準で候補者を整理できます。
+          </li>
+          <li>
+            <h3>履歴書をアップロード</h3>
+            PDFまたはWord形式の履歴書を取り込みます。AIが職歴・経験・スキルを構造化します。
+          </li>
+          <li>
+            <h3>比較して選考</h3>
+            候補者の比較・ランキングを確認し、採用担当者が最終判断を行います。
+          </li>
+        </ol>
+        <p class="mt-5 text-center">
+          <a
+            href={productUrl}
+            target="_blank"
+            rel="noopener"
+            onclick="typeof gtag==='function'&&gtag('event','demo_click',{send_to:'G-D8PMM1QVBC',cta_location:'how'});"
+          >製品サイトで操作を見る →</a>
         </p>
+      </section>
+
+      <section id="features">
+        <h2>導入前に知っておきたいこと</h2>
+        <details open>
+          <summary>履歴書のAI解析</summary>
+          <p>PDFまたはWord形式の履歴書をアップロードすると、AIが記載内容を読み取り、職歴・経験・スキルなどの情報を整理します。</p>
+          <p><strong>対応形式：</strong>PDF、Word</p>
+        </details>
+        <details>
+          <summary>候補者評価の整理と比較</summary>
+          <p>募集職種の条件や選考基準をもとに、候補者の強み、関連経験、確認すべきポイントを整理します。複数候補者を共通基準で並べて比較できます。</p>
+          <figure class="shot">
+            <img
+              src="/images/sia-talenteye-ui.png"
+              alt="SIA TalentEyeの履歴書アップロード・求人要件入力・評価官選択画面"
+              width="1024"
+              height="525"
+              loading="lazy"
+            />
+            <figcaption>実際の操作画面：履歴書のアップロードから求人要件・評価観点の設定まで</figcaption>
+          </figure>
+          <figure class="shot">
+            <img
+              src="/images/sia-talenteye-ranking.png"
+              alt="SIA TalentEyeの候補者ランキング・詳細評価画面"
+              width="1024"
+              height="597"
+              loading="lazy"
+            />
+            <figcaption>実際の操作画面：候補者の比較・ランキングと詳細評価（個人情報は加工済み）</figcaption>
+          </figure>
+        </details>
+        <details id="scope">
+          <summary>AI分析の位置づけ</summary>
+          <p>分析結果は履歴書の記載内容と設定条件をもとに生成されます。記載内容の正確性や候補者本人の能力を保証するものではありません。採用の最終判断は、面接や確認を行ったうえで採用担当者が行ってください。</p>
+        </details>
+        <details>
+          <summary>こんな場面で役立ちます</summary>
+          <ul>
+            <li>応募者が多く、履歴書確認に時間がかかっている企業</li>
+            <li>候補者評価の基準を整理したい採用担当者</li>
+            <li>複数の候補者を効率的に比較したい企業</li>
+            <li>採用業務の一部にAIを活用したい中小企業</li>
+          </ul>
+        </details>
+        <ProductCta primaryHref={productUrl} location="features" primaryLabel="無料ではじめる" />
+      </section>
+
+      <section id="faq">
+        <h2>よくある質問</h2>
+        {faqs.map((f) => (
+          <details>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </section>
+
+      <section class="text-center">
+        <h2>SIA TalentEyeの導入をご検討の方へ</h2>
+        <p>書類選考の確認負担を減らし、評価観点を揃えたい方は、無料でお試しください。導入相談も受け付けています。</p>
+        <ProductCta primaryHref={productUrl} location="footer" primaryLabel="無料ではじめる" />
+      </section>
+
+      <details class="product-entity" id="product">
+        <summary>SIA TalentEyeの基本情報</summary>
         <ProductFacts
           caption="SIA TalentEye の基本情報"
           facts={[
@@ -181,9 +168,10 @@ const faqs = [
             { term: '対応形式', text: 'PDF、Word' },
             { term: '対象ユーザー', text: '採用担当者、応募が多い企業、中小企業' },
             { term: '利用料金', text: '無料で試用可能' },
+            { term: '関連特許', text: '特願2026-210115（日本語採用候補者評価システム、方法、及びプログラム）出願中' },
           ]}
         />
-      </section>
+      </details>
     </div>
   </main>
 </Base>
