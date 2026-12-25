@@ -1,6 +1,5 @@
 ---
 import '../styles/global.css';
-import EmailProtect from '../components/EmailProtect.astro';
 import { organization, patentSchema, products, services, siteUrl } from '../data/site';
 
 interface Props {
@@ -289,7 +288,7 @@ const social = [
         <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-2 text-xs text-gray-300">
           <div class="flex flex-wrap items-center gap-4">
             <a href="tel:0644002968" class="hover:text-accent">TEL: 06-4400-2968（平日 10:00–17:00）</a>
-            <EmailProtect class="hover:text-accent" />
+            <a href="/inquiries/" class="hover:text-accent">お問い合わせ</a>
             <a
               href="https://maps.app.goo.gl/y5sWWEem8hMMLE8r5"
               target="_blank"
@@ -468,19 +467,5 @@ const social = [
         </div>
       </div>
     </footer>
-    <script is:inline>
-      document.addEventListener('click', function (event) {
-        var target = event.target;
-        if (!(target instanceof Element)) return;
-        var link = target.closest('.js-email-protect');
-        if (!link) return;
-        event.preventDefault();
-        var user = link.getAttribute('data-email-user');
-        var domain = link.getAttribute('data-email-domain');
-        if (user && domain) {
-          window.location.href = 'mailto:' + user + '@' + domain;
-        }
-      });
-    </script>
   </body>
 </html>

@@ -1,0 +1,70 @@
+---
+interface Props {
+  lang?: 'ja' | 'zh';
+}
+const { lang = 'ja' } = Astro.props;
+const copy =
+  lang === 'zh'
+    ? {
+        label: '人机验证',
+        hint: '请输入图片中的字符',
+        refresh: '换一张',
+        alt: '人机验证图片',
+      }
+    : {
+        label: '人機認証',
+        hint: '画像に表示された文字を入力してください',
+        refresh: '別の画像',
+        alt: '人機認証用の文字',
+      };
+---
+
+<div class="form-captcha" data-form-captcha>
+  <p class="form-label">
+    {copy.label}<span class="form-required" aria-hidden="true">*</span>
+  </p>
+  <p class="mb-2 text-xs text-gray-500">{copy.hint}</p>
+  <div class="flex flex-wrap items-center gap-3">
+    <img
+      data-captcha-image
+      src="/.netlify/functions/captcha"
+      alt={copy.alt}
+      width="180"
+      height="56"
+      class="h-14 w-[180px] rounded border border-gray-300 bg-white"
+    />
+    <button
+      type="button"
+      data-captcha-refresh
+      class="cursor-pointer text-sm text-[#0bbbb5] underline underline-offset-2"
+    >
+      {copy.refresh}
+    </button>
+  </div>
+  <input
+    class="form-input mt-3"
+    type="text"
+    name="captcha"
+    required
+    maxlength="8"
+    autocomplete="off"
+    autocapitalize="characters"
+    spellcheck="false"
+    inputmode="text"
+  />
+</div>
+
+<script>
+  function reloadCaptcha(root: Element) {
+    const img = root.querySelector<HTMLImageElement>('[data-captcha-image]');
+    if (!img) return;
+    img.src = `/.netlify/functions/captcha?t=${Date.now()}`;
+  }
+  document.querySelectorAll('[data-form-captcha]').forEach((root) => {
+    root.querySelector('[data-captcha-refresh]')?.addEventListener('click', () => reloadCaptcha(root));
+  });
+  (window as Window & { reloadFormCaptcha?: (form: HTMLFormElement) => void }).reloadFormCaptcha = (form) => {
+    const root = form.querySelector('[data-form-captcha]');
+    if (root) reloadCaptcha(root);
+  };
+</script>

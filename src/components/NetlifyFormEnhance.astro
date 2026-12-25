@@ -1,23 +1,37 @@
 ---
 /**
  * Netlify Forms の送信を安定化:
- * - 静的エンドポイント /__forms.html へ POST（フォーム未登録時の pretty URL 404 を回避）
+ * - /.netlify/functions/form-submit へ POST（人機認証のあと Forms へ転送）
  * - 成功時は /thanks/ へ遷移
  * - 任意でメール確認フィールドの一致チェック
  */
 interface Props {
   formName: string;
   emailFields?: [string, string];
+  lang?: 'ja' | 'zh';
 }
-const { formName, emailFields } = Astro.props;
+const { formName, emailFields, lang = 'ja' } = Astro.props;
 const emailA = emailFields?.[0] ?? '';
 const emailB = emailFields?.[1] ?? '';
 ---
 
-<script define:vars={{ formName, emailA, emailB }}>
+<script define:vars={{ formName, emailA, emailB, lang }}>
   const form = document.querySelector(`form[name="${formName}"]`);
   if (!form || form.dataset.netlifyEnhance === '1') return;
   form.dataset.netlifyEnhance = '1';
+
+  const copy =
+    lang === 'zh'
+      ? {
+          mismatch: '两次输入的邮箱不一致，请核对后再提交。',
+          captcha: '人机验证未通过，请重新输入图片中的字符。',
+          fail: '提交失败，请稍后再试。若持续失败，请改用电话联系。',
+        }
+      : {
+          mismatch: 'メールアドレスが一致しません。確認用の入力をご確認ください。',
+          captcha: '人機認証に失敗しました。画像の文字を再度入力してください。',
+          fail: '送信に失敗しました。しばらくしてから再度お試しください。解決しない場合はお電話（06-4400-2968）までご連絡ください。',
+        };
 
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
@@ -29,7 +43,7 @@ const emailB = emailFields?.[1] ?? '';
       const a = String(data.get(emailA) ?? '').trim();
       const b = String(data.get(emailB) ?? '').trim();
       if (a && b && a !== b) {
-        alert('メールアドレスが一致しません。確認用の入力をご確認ください。');
+        alert(copy.mismatch);
         return;
       }
     }
@@ -43,11 +57,27 @@ const emailB = emailFields?.[1] ?? '';
     }
 
     try {
-      const response = await fetch('/__forms.html', {
+      const response = await fetch('/.netlify/functions/form-submit', {
         method: 'POST',
+        credentials: 'same-origin',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
         body: new URLSearchParams(data).toString(),
       });
+
+      if (response.status === 400) {
+        const payload = await response.json().catch(() => ({}));
+        if (payload.error === 'captcha') {
+          alert(copy.captcha);
+          window.reloadFormCaptcha?.(form);
+          const input = form.querySelector('[name="captcha"]');
+          if (input instanceof HTMLInputElement) {
+            input.value = '';
+            input.focus();
+          }
+          if (submitButton instanceof HTMLButtonElement) submitButton.disabled = false;
+          return;
+        }
+      }
 
       if (!response.ok) {
         throw new Error(`HTTP ${response.status}`);
@@ -55,9 +85,8 @@ const emailB = emailFields?.[1] ?? '';
 
       window.location.assign('/thanks/');
     } catch {
-      alert(
-        '送信に失敗しました。しばらくしてから再度お試しください。解決しない場合は service#siadt.jp までご連絡ください。',
-      );
+      alert(copy.fail);
+      window.reloadFormCaptcha?.(form);
       if (submitButton instanceof HTMLButtonElement) {
         submitButton.disabled = false;
       }

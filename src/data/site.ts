@@ -13,11 +13,8 @@ export const organization = {
   englishName: 'SIA Digital Technology Co., Ltd.',
   url: siteUrl,
   logo: `${siteUrl}/images/siadt-logo-mark.webp`,
+  /** 通知・運用用。公開ページにはテキストとして出さない */ 
   email: 'service@siadt.jp',
-  /** 画面表示用（スクレイピング対策：@ を # に置換） */
-  emailDisplay: 'service#siadt.jp',
-  emailLocal: 'service',
-  emailDomain: 'siadt.jp',
   telephone: '+81-6-4400-2968',
   telephoneDisplay: '06-4400-2968',
   foundingDate: '2022-07',

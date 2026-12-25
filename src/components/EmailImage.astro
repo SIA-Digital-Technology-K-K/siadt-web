@@ -1,0 +1,23 @@
+---
+/**
+ * メールアドレスを画像で表示する（HTML テキストとしてのスクレイピングを避ける）。
+ * mailto は付けない。連絡はお問い合わせフォームを案内する。
+ */
+interface Props {
+  kind?: 'service' | 'hr';
+  class?: string;
+}
+const { kind = 'service', class: className = '' } = Astro.props;
+const src = kind === 'hr' ? '/images/email-hr.png' : '/images/email-contact.png';
+const width = kind === 'hr' ? 168 : 248;
+---
+
+<img
+  src={src}
+  alt="メールアドレス（画像）"
+  width={width}
+  height="42"
+  class:list={['inline-block max-w-full align-middle', className]}
+  loading="lazy"
+  decoding="async"
+/>

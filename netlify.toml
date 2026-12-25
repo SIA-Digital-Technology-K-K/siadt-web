@@ -7,6 +7,8 @@
 # 2) デプロイ後、Build log に "contact / contact-zh / enterprise-order / choba-guide" が検出されること
 # 3) Form notifications → Email notification 宛先: service@siadt.jp
 # 静的検出用 HTML: public/__forms.html（ビルド後 dist/__forms.html）
+# 公開フォームは /.netlify/functions/form-submit 経由で人機認証してから転送する
+# 任意: CAPTCHA_SECRET（未設定時は UNSUB_SECRET を流用）
 
 [[headers]]
   for = "/files/sia-choba-guide.pdf"
