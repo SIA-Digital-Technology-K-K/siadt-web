@@ -1,3 +1,6 @@
+---
+import FormCaptcha from './FormCaptcha.astro';
+---
 <dialog id="choba-guide" aria-labelledby="guide-title" class="m-auto w-[min(92%,440px)] rounded-xl p-6 text-ink shadow-xl backdrop:bg-black/50">
   <button type="button" aria-label="閉じる" class="absolute top-2 right-2 size-10 cursor-pointer text-2xl">×</button>
   <p class="text-sm font-bold text-teal-800">SIA帳場 ｜ PDF・無料</p>
@@ -19,6 +22,7 @@
       <input type="email" name="email" required autocomplete="email" placeholder="name@example.jp" class="mt-2 block w-full rounded-md border border-gray-400 p-3 text-base font-normal" />
     </label>
     <p class="my-4 text-xs leading-5 text-gray-600">資料請求への対応に使用します。<a href="/プライバシーポリシー/" target="_blank" rel="noopener" class="underline">プライバシーポリシー</a>をご確認のうえ、送信してください。</p>
+    <FormCaptcha />
     <p role="alert" class="text-sm text-red-800"></p>
     <button type="submit" class="w-full cursor-pointer rounded-lg bg-teal-800 p-3 font-bold text-white hover:bg-teal-900 disabled:opacity-60">送信してPDFをダウンロード</button>
   </form>
@@ -63,10 +67,19 @@
     try {
       const body = new URLSearchParams();
       new FormData(form).forEach((value, key) => body.append(key, String(value)));
-      const response = await fetch('/__forms.html', { method: 'POST', body });
+      const response = await fetch('/.netlify/functions/form-submit', { method: 'POST', credentials: 'same-origin', body });
+      if (response.status === 400) {
+        const payload = await response.json().catch(() => ({}));
+        if (payload.error === 'captcha') {
+          error.textContent = '人機認証に失敗しました。画像の文字を再度入力してください。';
+          (window as Window & { reloadFormCaptcha?: (form: HTMLFormElement) => void }).reloadFormCaptcha?.(form);
+          return;
+        }
+      }
       if (!response.ok) throw new Error();
     } catch {
       error.textContent = '送信できませんでした。時間をおいて再度お試しください。';
+      (window as Window & { reloadFormCaptcha?: (form: HTMLFormElement) => void }).reloadFormCaptcha?.(form);
       return;
     } finally {
       submit.disabled = false;

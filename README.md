@@ -70,4 +70,6 @@ npm run images     # _mirror/media の画像を WebP 変換して public/images 
 
 - `netlify/functions/unsubscribe.mjs` — `/unsubscribe?e=...&t=...`。署名を検証し、配信停止アドレスを Blobs（store: `unsubscribes`）に記録。RFC 8058 ワンクリック配信停止にも対応
 - `netlify/functions/unsubscribe-list.mjs` — `/api/unsubscribe-list`。送信ツールが停止リストを取得（`Authorization: Bearer <UNSUB_SECRET>`）
+- `netlify/functions/captcha.mjs` — フォーム用人機認証（画像チャレンジ）
+- `netlify/functions/form-submit.mjs` — 人機認証後に Netlify Forms へ転送
 - 必要な環境変数: `UNSUB_SECRET`（Netlify → Site configuration → Environment variables）。送信ツール側の `DEM_UNSUB_SECRET` と同じ値にする
